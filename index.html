@@ -4,12 +4,12 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>HireBot — AI Hiring Demo</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --wa-green: #25D366; --wa-dark: #128C7E; --wa-light: #DCF8C6; --wa-bg: #E5DDD5;
-    --wa-panel: #F0F2F5; --navy: #0D1B2A; --teal: #00C9B1;
+    --wa-green: #25D366; --wa-dark: #128C7E; --wa-light: #DCF8C6;
+    --wa-bg: #E5DDD5; --wa-panel: #F0F2F5; --navy: #0D1B2A; --teal: #00C9B1;
     --gray-50: #F8F9FA; --gray-100: #F1F3F4; --gray-200: #E8EAED;
     --gray-400: #9AA0A6; --gray-600: #5F6368; --gray-900: #202124;
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.12); --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
@@ -19,8 +19,9 @@
     font-family: 'DM Sans', sans-serif; background: var(--navy); min-height: 100vh;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 20px;
-    background-image: radial-gradient(ellipse at 20% 20%, rgba(0,201,177,0.08) 0%, transparent 50%),
-                      radial-gradient(ellipse at 80% 80%, rgba(245,166,35,0.06) 0%, transparent 50%);
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(0,201,177,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(245,166,35,0.06) 0%, transparent 50%);
   }
   .page-header { text-align: center; margin-bottom: 24px; }
   .page-header h1 { font-size: 26px; font-weight: 600; color: #fff; letter-spacing: -0.5px; }
@@ -29,87 +30,93 @@
 
   .container { display: flex; width: 100%; max-width: 980px; height: 680px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); }
 
-  /* CONFIG */
+  /* CONFIG PANEL */
   .config { width: 280px; min-width: 280px; background: #fff; display: flex; flex-direction: column; border-right: 1px solid var(--gray-200); }
-  .config-top { padding: 18px 18px 14px; border-bottom: 1px solid var(--gray-200); background: var(--navy); }
+  .config-top { padding: 16px 18px 12px; border-bottom: 1px solid var(--gray-200); background: var(--navy); }
   .config-top h2 { font-size: 14px; font-weight: 600; color: #fff; }
-  .config-top p { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 3px; }
-  .config-body { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 11px; }
-  .config-body::-webkit-scrollbar { width: 4px; }
+  .config-top p { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 3px; }
+  .config-body { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .config-body::-webkit-scrollbar { width: 3px; }
   .config-body::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 4px; }
-  .field label { display: block; font-size: 11px; font-weight: 600; color: var(--gray-600); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
-  .field input, .field textarea, .field select { width: 100%; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--gray-900); padding: 7px 10px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--gray-50); transition: border-color 0.15s; outline: none; resize: none; }
-  .field textarea { height: 58px; line-height: 1.4; }
+  .field label { display: block; font-size: 10px; font-weight: 600; color: var(--gray-600); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .field input, .field textarea, .field select { width: 100%; font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--gray-900); padding: 6px 9px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm); background: var(--gray-50); outline: none; resize: none; transition: border-color 0.15s; }
+  .field textarea { height: 54px; line-height: 1.4; }
   .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--teal); background: #fff; }
 
-  .launch-btn { margin: 12px 16px; padding: 11px; background: var(--wa-green); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; border: none; border-radius: var(--radius-sm); cursor: pointer; transition: background 0.15s, transform 0.1s; display: flex; align-items: center; justify-content: center; gap: 7px; }
+  /* API KEY SECTION */
+  .api-section { padding: 10px 14px 6px; border-top: 1px solid var(--gray-200); background: #fffbf0; }
+  .api-section label { display: block; font-size: 10px; font-weight: 600; color: #92600a; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .api-section input { width: 100%; font-family: monospace; font-size: 11px; padding: 6px 9px; border: 1.5px solid #f0d080; border-radius: var(--radius-sm); background: #fff; color: var(--gray-900); outline: none; }
+  .api-section input:focus { border-color: #e0a020; }
+  .api-note { font-size: 10px; color: #92600a; margin-top: 4px; line-height: 1.4; }
+  .api-note a { color: #c07010; }
+
+  .launch-btn { margin: 10px 14px; padding: 11px; background: var(--wa-green); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; border: none; border-radius: var(--radius-sm); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; transition: background 0.15s; }
   .launch-btn:hover { background: #1ebe5d; }
-  .launch-btn:active { transform: scale(0.98); }
-  .launch-btn:disabled { background: var(--gray-200); color: var(--gray-400); cursor: not-allowed; transform: none; }
-  .reset-btn { font-size: 12px; color: var(--gray-600); background: none; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm); padding: 6px 12px; cursor: pointer; margin: 0 16px 12px; display: none; font-family: 'DM Sans', sans-serif; }
+  .launch-btn:disabled { background: var(--gray-200); color: var(--gray-400); cursor: not-allowed; }
+  .reset-btn { font-size: 12px; color: var(--gray-600); background: none; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm); padding: 6px 12px; cursor: pointer; margin: 0 14px 10px; display: none; font-family: 'DM Sans', sans-serif; }
   .reset-btn:hover { background: var(--gray-100); }
 
-  /* CHAT */
+  /* CHAT PANEL */
   .chat { flex: 1; display: flex; flex-direction: column; background: var(--wa-bg); background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9c0b5' fill-opacity='0.18'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
-  .chat-header { background: var(--wa-dark); padding: 10px 16px; display: flex; align-items: center; gap: 11px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+  .chat-header { background: var(--wa-dark); padding: 10px 16px; display: flex; align-items: center; gap: 11px; }
   .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--wa-green); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; color: #fff; flex-shrink: 0; }
   .chat-header h3 { font-size: 14px; font-weight: 600; color: #fff; }
   .chat-header p { font-size: 11px; color: rgba(255,255,255,0.65); }
-
-  .messages { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 5px; }
+  .messages { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; }
   .messages::-webkit-scrollbar { width: 4px; }
   .messages::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 4px; }
 
-  .bubble { max-width: 76%; padding: 8px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.5; word-break: break-word; box-shadow: var(--shadow-sm); animation: fadeUp 0.2s ease; }
-  @keyframes fadeUp { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: translateY(0); } }
+  .bubble { max-width: 78%; padding: 8px 11px; border-radius: 10px; font-size: 13px; line-height: 1.5; word-break: break-word; box-shadow: var(--shadow-sm); animation: fadeUp 0.2s ease; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
   .bubble.bot { background: #fff; align-self: flex-start; border-top-left-radius: 2px; color: #111; }
   .bubble.user { background: var(--wa-light); align-self: flex-end; border-top-right-radius: 2px; color: #111; }
   .bubble .ts { font-size: 10px; color: #999; margin-top: 4px; text-align: right; }
   .bubble.bot .ts { text-align: left; }
 
-  .typing-bubble { background: #fff; align-self: flex-start; padding: 11px 15px; border-radius: 10px; border-top-left-radius: 2px; box-shadow: var(--shadow-sm); }
+  .typing-b { background: #fff; align-self: flex-start; padding: 10px 14px; border-radius: 10px; border-top-left-radius: 2px; box-shadow: var(--shadow-sm); }
   .dots span { display: inline-block; width: 7px; height: 7px; background: #bbb; border-radius: 50%; margin: 0 2px; animation: bounce 1.2s infinite; }
-  .dots span:nth-child(2) { animation-delay: 0.2s; }
-  .dots span:nth-child(3) { animation-delay: 0.4s; }
+  .dots span:nth-child(2) { animation-delay: .2s; }
+  .dots span:nth-child(3) { animation-delay: .4s; }
   @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
 
   .date-chip { align-self: center; background: rgba(255,255,255,0.6); color: #666; font-size: 11px; padding: 3px 12px; border-radius: 20px; margin: 4px 0; }
 
-  .score-card { align-self: center; width: 88%; background: #fff; border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-md); animation: fadeUp 0.3s ease; margin: 6px 0; }
-  .score-card-title { font-size: 12px; font-weight: 600; color: var(--wa-dark); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
-  .score-card-title::before { content: ''; width: 3px; height: 14px; background: var(--wa-green); border-radius: 2px; display: inline-block; }
-  .score-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--gray-100); font-size: 12.5px; color: var(--gray-900); }
-  .score-row:last-child { border-bottom: none; font-weight: 600; }
-  .badge { padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-  .badge-green { background: #dcf8c6; color: #1a6b35; }
-  .badge-yellow { background: #fef9c3; color: #854d0e; }
-  .badge-red { background: #fee2e2; color: #991b1b; }
-  .score-summary { margin-top: 10px; font-size: 11.5px; color: var(--gray-600); line-height: 1.5; padding-top: 8px; border-top: 1px solid var(--gray-100); }
+  .score-card { align-self: center; width: 88%; background: #fff; border-radius: var(--radius); padding: 13px 15px; box-shadow: var(--shadow-md); animation: fadeUp 0.3s ease; margin: 6px 0; }
+  .sc-title { font-size: 11px; font-weight: 600; color: var(--wa-dark); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 9px; display: flex; align-items: center; gap: 6px; }
+  .sc-title::before { content: ''; width: 3px; height: 13px; background: var(--wa-green); border-radius: 2px; display: inline-block; }
+  .sc-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--gray-100); font-size: 12px; color: var(--gray-900); }
+  .sc-row:last-child { border-bottom: none; font-weight: 600; }
+  .badge { padding: 2px 8px; border-radius: 20px; font-size: 10px; font-weight: 600; }
+  .bg { background: #dcf8c6; color: #1a6b35; }
+  .by { background: #fef9c3; color: #854d0e; }
+  .br { background: #fee2e2; color: #991b1b; }
+  .sc-summary { margin-top: 8px; font-size: 11px; color: var(--gray-600); line-height: 1.5; padding-top: 7px; border-top: 1px solid var(--gray-100); }
 
-  .err-bubble { align-self: center; background: #fee2e2; color: #991b1b; font-size: 12px; padding: 8px 14px; border-radius: var(--radius-sm); max-width: 88%; text-align: center; }
+  .err-b { align-self: center; background: #fee2e2; color: #991b1b; font-size: 12px; padding: 8px 14px; border-radius: var(--radius-sm); max-width: 88%; text-align: center; }
 
   .input-area { background: var(--wa-panel); padding: 8px 12px; display: flex; gap: 10px; align-items: flex-end; border-top: 1px solid #d9d9d9; }
-  .input-area textarea { flex: 1; font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 9px 15px; border: none; border-radius: 24px; background: #fff; color: #111; resize: none; max-height: 90px; outline: none; line-height: 1.4; box-shadow: var(--shadow-sm); }
-  .send-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--wa-dark); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.15s, transform 0.1s; box-shadow: var(--shadow-sm); }
+  .input-area textarea { flex: 1; font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 8px 14px; border: none; border-radius: 24px; background: #fff; color: #111; resize: none; max-height: 90px; outline: none; line-height: 1.4; box-shadow: var(--shadow-sm); }
+  .send-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--wa-dark); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.15s; }
   .send-btn:hover { background: #0f7a6e; }
-  .send-btn:active { transform: scale(0.93); }
   .send-btn:disabled { background: #ccc; cursor: not-allowed; }
   .send-btn svg { width: 17px; height: 17px; fill: #fff; }
-  .footer-note { text-align: center; font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 14px; }
+  .footer-note { text-align: center; font-size: 11px; color: rgba(255,255,255,0.25); margin-top: 14px; }
 </style>
 </head>
 <body>
 
 <div class="page-header">
   <h1>Hire<span>Bot</span> — AI Hiring Demo</h1>
-  <p>WhatsApp-style screening interview · Powered by Claude AI</p>
+  <p>The Intelligent Factory &nbsp;·&nbsp; WhatsApp-style screening &nbsp;·&nbsp; Powered by Claude AI</p>
 </div>
 
 <div class="container">
+  <!-- CONFIG -->
   <div class="config">
     <div class="config-top">
       <h2>Job configuration</h2>
-      <p>Set this up for each MSME client</p>
+      <p>Set this for each MSME client</p>
     </div>
     <div class="config-body">
       <div class="field"><label>Company name</label><input id="co" value="Sharma Traders"/></div>
@@ -120,7 +127,7 @@
       <div class="field"><label>Key skills required</label>
         <textarea id="skills">field sales, communication, local area knowledge, bike mandatory</textarea>
       </div>
-      <div class="field"><label>Interview language</label>
+      <div class="field"><label>Language</label>
         <select id="lang">
           <option>English</option>
           <option>Hindi</option>
@@ -128,25 +135,33 @@
         </select>
       </div>
     </div>
+
+    <div class="api-section">
+      <label>🔑 Anthropic API Key</label>
+      <input type="password" id="apiKey" placeholder="sk-ant-api03-..."/>
+      <div class="api-note">Free key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> · stays in your browser only</div>
+    </div>
+
     <button class="launch-btn" id="launchBtn" onclick="launch()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
       Start demo interview
     </button>
     <button class="reset-btn" id="resetBtn" onclick="reset()">↺ Reset conversation</button>
   </div>
 
+  <!-- CHAT -->
   <div class="chat">
     <div class="chat-header">
       <div class="avatar">H</div>
       <div>
         <h3 id="hTitle">HireBot</h3>
-        <p id="hSub">Configure job details and click Start</p>
+        <p id="hSub">Add API key and configure job to start</p>
       </div>
     </div>
     <div class="messages" id="msgs">
       <div class="date-chip">Today</div>
       <div class="bubble bot">
-        Welcome! Fill in the job config on the left, then click <strong>Start demo interview</strong> to begin. You'll play the role of a job applicant.
+        Welcome! Fill in the job config on the left, add your Anthropic API key, then click <strong>Start demo interview</strong>. You'll play the role of a job applicant.
         <div class="ts">now</div>
       </div>
     </div>
@@ -161,58 +176,47 @@
   </div>
 </div>
 
-<div class="footer-note">The Intelligent Factory · HireBot Demo · Powered by Claude AI</div>
+<div class="footer-note">The Intelligent Factory &nbsp;·&nbsp; AI for Indian Business &nbsp;·&nbsp; Your API key never leaves this page</div>
 
 <script>
-  let hist = [], active = false;
+let hist = [], active = false;
+const $ = id => document.getElementById(id);
+const ts = () => new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+const scrollDown = () => { const m=$('msgs'); m.scrollTop=m.scrollHeight; };
 
-  // ── Auto-detect server URL ──────────────────────────────────────
-  // In production this file is served BY the server, so we call /chat
-  // on the same origin. Works both locally and on Railway/Render.
-  const API = "/chat";
+function addBubble(text, who) {
+  const d=document.createElement('div'); d.className='bubble '+who;
+  d.innerHTML=text.replace(/\n/g,'<br>')+`<div class="ts">${ts()}</div>`;
+  $('msgs').appendChild(d); scrollDown();
+}
+function addErr(text) {
+  const d=document.createElement('div'); d.className='err-b'; d.textContent=text;
+  $('msgs').appendChild(d); scrollDown();
+}
+function showTyping() {
+  const d=document.createElement('div'); d.className='typing-b'; d.id='typing';
+  d.innerHTML='<div class="dots"><span></span><span></span><span></span></div>';
+  $('msgs').appendChild(d); scrollDown();
+}
+function hideTyping() { const t=$('typing'); if(t) t.remove(); }
 
-  const $ = id => document.getElementById(id);
-  const ts = () => new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
+function addScore(s) {
+  const d=document.createElement('div'); d.className='score-card';
+  const c=v=>v>=7?'bg':v>=5?'by':'br';
+  const oc=s.total>=70?'bg':s.total>=45?'by':'br';
+  const v=s.total>=70?'Shortlist ✅':s.total>=45?'Consider ⚠️':'Reject ❌';
+  d.innerHTML=`<div class="sc-title">AI Evaluation Report</div>
+    <div class="sc-row"><span>Communication</span><span class="badge ${c(s.comm)}">${s.comm}/10</span></div>
+    <div class="sc-row"><span>Experience</span><span class="badge ${c(s.exp)}">${s.exp}/10</span></div>
+    <div class="sc-row"><span>Role fit</span><span class="badge ${c(s.fit)}">${s.fit}/10</span></div>
+    <div class="sc-row"><span>Motivation</span><span class="badge ${c(s.motiv)}">${s.motiv}/10</span></div>
+    <div class="sc-row"><span>Overall</span><span class="badge ${oc}">${s.total}% — ${v}</span></div>
+    ${s.summary?`<div class="sc-summary">${s.summary}</div>`:''}`;
+  $('msgs').appendChild(d); scrollDown();
+}
 
-  function scrollDown() { const m=$('msgs'); m.scrollTop=m.scrollHeight; }
-
-  function addBubble(text, who) {
-    const d = document.createElement('div');
-    d.className = 'bubble ' + who;
-    d.innerHTML = text.replace(/\n/g,'<br>') + `<div class="ts">${ts()}</div>`;
-    $('msgs').appendChild(d); scrollDown();
-  }
-
-  function addErr(text) {
-    const d = document.createElement('div'); d.className='err-bubble'; d.textContent=text;
-    $('msgs').appendChild(d); scrollDown();
-  }
-
-  function showTyping() {
-    const d = document.createElement('div'); d.className='typing-bubble'; d.id='typing';
-    d.innerHTML='<div class="dots"><span></span><span></span><span></span></div>';
-    $('msgs').appendChild(d); scrollDown();
-  }
-  function hideTyping() { const t=$('typing'); if(t) t.remove(); }
-
-  function addScoreCard(s) {
-    const d = document.createElement('div'); d.className='score-card';
-    const c = v => v>=7?'badge-green':v>=5?'badge-yellow':'badge-red';
-    const oc = s.total>=70?'badge-green':s.total>=45?'badge-yellow':'badge-red';
-    const verdict = s.total>=70?'Shortlist':s.total>=45?'Consider':'Reject';
-    d.innerHTML=`
-      <div class="score-card-title">AI Evaluation Report</div>
-      <div class="score-row"><span>Communication</span><span class="badge ${c(s.comm)}">${s.comm}/10</span></div>
-      <div class="score-row"><span>Experience</span><span class="badge ${c(s.exp)}">${s.exp}/10</span></div>
-      <div class="score-row"><span>Role fit</span><span class="badge ${c(s.fit)}">${s.fit}/10</span></div>
-      <div class="score-row"><span>Motivation</span><span class="badge ${c(s.motiv)}">${s.motiv}/10</span></div>
-      <div class="score-row"><span>Overall</span><span class="badge ${oc}">${s.total}% — ${verdict}</span></div>
-      ${s.summary?`<div class="score-summary">${s.summary}</div>`:''}`;
-    $('msgs').appendChild(d); scrollDown();
-  }
-
-  function sysPrompt() {
-    return `You are HireBot, an AI hiring assistant for Indian MSMEs on WhatsApp.
+function sysPrompt() {
+  return `You are HireBot, an AI hiring assistant for Indian MSMEs on WhatsApp.
 Hiring for:
 - Company: ${$('co').value}
 - Role: ${$('role').value}
@@ -223,100 +227,110 @@ Hiring for:
 - Language: ${$('lang').value}
 
 Conduct a structured screening in this order:
-STAGE 1 — Greet, collect name, age, current city
+STAGE 1 — Greet warmly, ask for name and current city
 STAGE 2 — Education: highest qualification
-STAGE 3 — Work experience: total years, last job
-STAGE 4 — Skills: 2 targeted questions based on required skills
+STAGE 3 — Work experience: total years, last job title and company
+STAGE 4 — Skills: ask 2 targeted questions based on required skills
 STAGE 5 — Availability: notice period, expected salary, joining date
 
 Rules:
-- Max 2-3 sentences per message. This is WhatsApp.
-- Ask exactly ONE question at a time.
-- Be warm and conversational in ${$('lang').value} style.
-- After all stages, send a closing message then on a new line output:
-  SCORE_JSON:{"comm":X,"exp":X,"fit":X,"motiv":X,"total":XX,"summary":"one line summary"}
-- Output SCORE_JSON exactly once at the very end only.
-- Never reveal scoring criteria.
+- Max 2-3 sentences per message. This is WhatsApp, keep it short.
+- Ask exactly ONE question per message.
+- Be warm, friendly, conversational in ${$('lang').value} style.
+- After completing all 5 stages, send a warm closing message then on a NEW LINE output exactly:
+  SCORE_JSON:{"comm":X,"exp":X,"fit":X,"motiv":X,"total":XX,"summary":"brief one line summary"}
+  where X = score out of 10, total = overall percentage 0-100.
+- Output SCORE_JSON only once, at the very end, after the closing message.
+- Never reveal your scoring criteria to the candidate.
 - Start by greeting and asking for the candidate's name.`;
+}
+
+async function callClaude(userMsg) {
+  const key = $('apiKey').value.trim();
+  if (!key) throw new Error('Please enter your Anthropic API key first.');
+  if (!key.startsWith('sk-')) throw new Error('Invalid key format — should start with sk-ant-...');
+  if (userMsg) hist.push({role:'user', content:userMsg});
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'x-api-key': key,
+      'anthropic-version':'2023-06-01',
+      'anthropic-dangerous-direct-browser-access':'true'
+    },
+    body: JSON.stringify({
+      model:'claude-sonnet-4-6',
+      max_tokens:800,
+      system:sysPrompt(),
+      messages:hist
+    })
+  });
+  if (!res.ok) {
+    const e=await res.json().catch(()=>({}));
+    if (res.status===401) throw new Error('API key rejected — check it at console.anthropic.com');
+    if (res.status===429) throw new Error('Rate limit — wait 30 seconds and try again.');
+    throw new Error(e?.error?.message||`API error ${res.status}`);
   }
+  const data=await res.json();
+  const reply=data.content?.[0]?.text||'';
+  hist.push({role:'assistant', content:reply});
+  return reply;
+}
 
-  async function callServer(userMsg) {
-    if (userMsg) hist.push({ role: 'user', content: userMsg });
-
-    const res = await fetch(API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ system: sysPrompt(), messages: hist, max_tokens: 800 })
-    });
-
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || `Server error ${res.status}`);
-    }
-
-    const data = await res.json();
-    const reply = data.content?.[0]?.text || '';
-    hist.push({ role: 'assistant', content: reply });
-    return reply;
-  }
-
-  function processReply(reply) {
-    const match = reply.match(/SCORE_JSON:(\{[^}]+\})/);
-    if (match) {
-      try {
-        const scores = JSON.parse(match[1]);
-        const clean = reply.replace(/SCORE_JSON:\{[^}]+\}/, '').trim();
-        if (clean) addBubble(clean, 'bot');
-        setTimeout(() => addScoreCard(scores), 400);
-        $('inp').disabled = true;
-        $('inp').placeholder = 'Interview complete — click Reset to start again';
-        $('sendBtn').disabled = true;
-        active = false;
-      } catch(e) { addBubble(reply, 'bot'); }
-    } else { addBubble(reply, 'bot'); }
-  }
-
-  async function launch() {
-    $('launchBtn').disabled = true;
-    $('hTitle').textContent = $('co').value + ' — HireBot';
-    $('hSub').textContent = 'Screening for ' + $('role').value;
-    showTyping();
+function processReply(reply) {
+  const match=reply.match(/SCORE_JSON:(\{[\s\S]*?\})/);
+  if (match) {
     try {
-      const reply = await callServer(null);
-      hideTyping(); processReply(reply);
-      $('inp').disabled = false; $('sendBtn').disabled = false; $('inp').focus();
-      $('resetBtn').style.display = 'block';
-      active = true;
-    } catch(e) {
-      hideTyping(); addErr(e.message);
-      $('launchBtn').disabled = false;
-    }
-  }
+      const scores=JSON.parse(match[1]);
+      const clean=reply.replace(/SCORE_JSON:[\s\S]*$/,'').trim();
+      if (clean) addBubble(clean,'bot');
+      setTimeout(()=>addScore(scores),400);
+      $('inp').disabled=true;
+      $('inp').placeholder='Interview complete — click Reset to start again';
+      $('sendBtn').disabled=true;
+      active=false;
+    } catch(e){ addBubble(reply,'bot'); }
+  } else { addBubble(reply,'bot'); }
+}
 
-  async function send() {
-    const inp = $('inp');
-    const text = inp.value.trim();
-    if (!text || !active) return;
-    inp.value = ''; inp.style.height = 'auto';
-    addBubble(text, 'user');
-    inp.disabled = true; $('sendBtn').disabled = true;
-    showTyping();
-    try {
-      const reply = await callServer(text);
-      hideTyping(); processReply(reply);
-    } catch(e) { hideTyping(); addErr(e.message); }
-    finally { if(active) { inp.disabled=false; $('sendBtn').disabled=false; inp.focus(); } }
-  }
+async function launch() {
+  const key=$('apiKey').value.trim();
+  if (!key){ addErr('Please enter your Anthropic API key in the panel on the left.'); return; }
+  $('launchBtn').disabled=true;
+  $('hTitle').textContent=$('co').value+' — HireBot';
+  $('hSub').textContent='Screening for '+$('role').value;
+  showTyping();
+  try {
+    const reply=await callClaude(null);
+    hideTyping(); processReply(reply);
+    $('inp').disabled=false; $('sendBtn').disabled=false; $('inp').focus();
+    $('resetBtn').style.display='block'; active=true;
+  } catch(e){ hideTyping(); addErr(e.message); $('launchBtn').disabled=false; }
+}
 
-  function reset() {
-    hist = []; active = false;
-    $('msgs').innerHTML = `<div class="date-chip">Today</div>
-      <div class="bubble bot">Chat reset. Click <strong>Start demo interview</strong> to go again.<div class="ts">${ts()}</div></div>`;
-    $('inp').disabled = true; $('inp').placeholder = 'Type your reply here...';
-    $('sendBtn').disabled = true; $('launchBtn').disabled = false;
-    $('hTitle').textContent = 'HireBot'; $('hSub').textContent = 'Configure job details and click Start';
-    $('resetBtn').style.display = 'none';
-  }
+async function send() {
+  const inp=$('inp'); const text=inp.value.trim();
+  if (!text||!active) return;
+  inp.value=''; inp.style.height='auto';
+  addBubble(text,'user');
+  inp.disabled=true; $('sendBtn').disabled=true;
+  showTyping();
+  try {
+    const reply=await callClaude(text);
+    hideTyping(); processReply(reply);
+  } catch(e){ hideTyping(); addErr(e.message); }
+  finally { if(active){ inp.disabled=false; $('sendBtn').disabled=false; inp.focus(); } }
+}
+
+function reset() {
+  hist=[]; active=false;
+  $('msgs').innerHTML=`<div class="date-chip">Today</div>
+    <div class="bubble bot">Reset done. Click <strong>Start demo interview</strong> to go again.<div class="ts">${ts()}</div></div>`;
+  $('inp').disabled=true; $('inp').placeholder='Type your reply here...';
+  $('sendBtn').disabled=true; $('launchBtn').disabled=false;
+  $('hTitle').textContent='HireBot'; $('hSub').textContent='Add API key and configure job to start';
+  $('resetBtn').style.display='none';
+}
 </script>
 </body>
 </html>
